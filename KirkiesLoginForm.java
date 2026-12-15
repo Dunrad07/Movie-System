@@ -205,7 +205,9 @@ public class KirkiesLoginForm extends JFrame {
 
         if (validUser && validPass) {
             errorLabel.setText("");
-            JOptionPane.showMessageDialog(this, "Welcome back, " + DEMO_USERNAME + "!", "Login Successful", JOptionPane.INFORMATION_MESSAGE);
+            // Connected to the homepage: open it, then close this login window
+            new MainFrame().setVisible(true);
+            dispose();
         } else {
             errorLabel.setText("Password incorrect or username incorrect");
         }
