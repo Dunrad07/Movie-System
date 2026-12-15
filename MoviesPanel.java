@@ -28,13 +28,19 @@ public class MoviesPanel extends JPanel {
         title.setFont(Theme.titleFont(64));
         title.setForeground(Theme.YELLOW);
 
-        // Wrapper keeps the search box vertically centered
-        JPanel searchHolder = new JPanel(new GridBagLayout());
-        searchHolder.setOpaque(false);
-        searchHolder.add(new SearchBar(this::showMovies));
+        // Right side of the header: the search box and the Logout button next to each other
+        JPanel rightSide = new JPanel(new FlowLayout(FlowLayout.RIGHT, Theme.px(20), 0));
+        rightSide.setOpaque(false);
+        rightSide.add(new SearchBar(this::showMovies));
+        rightSide.add(new LogoutButton());
+
+        // Wrapper keeps them vertically centered
+        JPanel rightHolder = new JPanel(new GridBagLayout());
+        rightHolder.setOpaque(false);
+        rightHolder.add(rightSide);
 
         header.add(title, BorderLayout.WEST);
-        header.add(searchHolder, BorderLayout.EAST);
+        header.add(rightHolder, BorderLayout.EAST);
         return header;
     }
 
