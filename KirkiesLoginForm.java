@@ -181,8 +181,8 @@ public class KirkiesLoginForm extends JFrame {
         noAcc.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         noAcc.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
-                JOptionPane.showMessageDialog(KirkiesLoginForm.this,
-                        "Demo Account:\nUsername: " + DEMO_USERNAME + "\nEmail: " + DEMO_EMAIL + "\nPassword: " + DEMO_PASSWORD);
+                // Open the Create Account window (the code for it is in RegisterDialog.java)
+                new RegisterDialog(KirkiesLoginForm.this).setVisible(true);
             }
         });
         root.add(noAcc);
@@ -203,7 +203,11 @@ public class KirkiesLoginForm extends JFrame {
                 (enteredUser.equalsIgnoreCase(DEMO_USERNAME) || enteredUser.equalsIgnoreCase(DEMO_EMAIL));
         boolean validPass = !isPlaceholderPass && enteredPass.equals(DEMO_PASSWORD);
 
-        if (validUser && validPass) {
+        // The demo account still works, and so do the accounts saved in accounts.txt
+        boolean validSaved = !isPlaceholderUser && !isPlaceholderPass
+                && AccountStore.checkLogin(enteredUser, enteredPass);
+
+        if ((validUser && validPass) || validSaved) {
             errorLabel.setText("");
             // Connected to the homepage: open it, then close this login window
             new MainFrame().setVisible(true);
