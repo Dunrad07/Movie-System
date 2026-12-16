@@ -72,4 +72,40 @@ public class AccountStore {
         }
         return false;
     }
+
+/** Updates the password of an existing account using its username. */
+public static boolean updatePassword(String username, String newPassword) throws IOException {
+    Path file = Paths.get(FILE_NAME);
+
+    if (!Files.exists(file)) {
+        return false;
+    }
+
+    List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+    boolean found = false;
+
+    for (int i = 0; i < lines.size(); i++) {
+        String line = lines.get(i).replace("﻿", "");
+        int comma = line.indexOf(',');
+
+        if (comma <= 0) {
+            continue;
+        }
+
+        String savedUsername = line.substring(0, comma).trim();
+
+        if (savedUsername.equalsIgnoreCase(username)) {
+            lines.set(i, savedUsername + "," + newPassword);
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        Files.write(file, lines, StandardCharsets.UTF_8,
+                StandardOpenOption.TRUNCATE_EXISTING);
+    }
+
+    return found;
+}
 }
